@@ -1,0 +1,16 @@
+project: savantenvs/ros2_controllers
+target: fuzz_pid_controller
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_pid_controller/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/build/bin/fuzz_pid_controller
+    libfuzzer: true
+    timeout: 10
+    env:
+      LD_LIBRARY_PATH: /opt/ros/rolling/opt/sdformat_vendor/lib:/opt/ros/rolling/opt/gz_math_vendor/lib:/opt/ros/rolling/opt/gz_utils_vendor/lib:/opt/ros/rolling/lib/x86_64-linux-gnu:/opt/ros/rolling/opt/gz_tools_vendor/lib:/opt/ros/rolling/opt/gz_cmake_vendor/lib:/opt/ros/rolling/lib
+      AMENT_PREFIX_PATH: /opt/ros/rolling
+      ROS_DISTRO: rolling
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      ROS_HOME: /tmp/.ros
+      ROS_LOG_DIR: /tmp/.ros/log
